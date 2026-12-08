@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#008a45" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mercaclavazo" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>Mercaclavazo · Lista de la Compra</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.svg" alt="" class="brand-logo-img" width="42" height="42" aria-hidden="true" />
+        <div>
+          <h1>Mercaclavazo</h1>
+          <p class="subtitle" id="sync-status">Lista de la compra compartida</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btn-download-txt" title="Descargar lista en texto">⬇️ .TXT</button>
+        <button class="btn btn-ghost" id="btn-download-json" title="Exportar copia de seguridad JSON">📦 .JSON</button>
+        <button class="btn btn-primary" id="btn-share" title="Enviar o compartir lista">📤 Enviar</button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Secciones de la app">
+      <button type="button" class="mobile-nav-btn active" data-section="list">🛒 Lista</button>
+      <button type="button" class="mobile-nav-btn" data-section="add">➕ Añadir</button>
+      <button type="button" class="mobile-nav-btn" data-section="summary">💶 Presupuesto</button>
+    </nav>
+
+    <section class="summary-bar" aria-label="Resumen de la compra">
+      <div class="summary-stats">
+        <div class="stat">
+          <span class="stat-label">Pendientes</span>
+          <strong id="stat-pending">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">En el carro</span>
+          <strong id="stat-bought">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">En carro</span>
+          <strong id="stat-bought-total">0,00 €</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total est.</span>
+          <strong id="stat-total">0,00 €</strong>
+        </div>
+      </div>
+      <div class="progress-wrap" aria-label="Progreso de compra">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+    </section>
+
+    <section class="add-card">
+      <form id="add-form" class="add-form">
+        <input
+          type="text"
+          id="input-name"
+          placeholder="¿Qué necesitas comprar? (ej. Leche, Tomates, Pan...)"
+          autocomplete="off"
+          required
+        />
+        <input
+          type="number"
+          id="input-qty"
+          min="1"
+          step="1"
+          value="1"
+          title="Cantidad"
+        />
+        <select id="input-unit" title="Unidad">
+          <option value="ud">ud</option>
+          <option value="kg">kg</option>
+          <option value="g">g</option>
+          <option value="L">L</option>
+          <option value="pack">pack</option>
+        </select>
+        <input
+          type="number"
+          id="input-price"
+          min="0"
+          step="0.01"
+          placeholder="€ (opc.)"
+          title="Precio estimado por unidad"
+        />
+        <button type="submit" class="btn btn-primary">+ Añadir</button>
+      </form>
+
+      <div class="quick-adds" id="quick-adds" aria-label="Sugerencias rápidas">
+        <span class="quick-label">Rápido:</span>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        type="search"
+        id="input-search"
+        placeholder="Buscar en la lista..."
+        aria-label="Buscar producto"
+      />
+      <div class="filter-tabs" role="tablist">
+        <button class="tab active" data-filter="all">Todos</button>
+        <button class="tab" data-filter="pending">Pendientes</button>
+        <button class="tab" data-filter="bought">Tachados</button>
+      </div>
+      <div class="bulk-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-clear-bought">🧹 Limpiar tachados</button>
+        <button class="btn btn-ghost btn-sm" id="btn-uncheck-all">↩️ Desmarcar todo</button>
+      </div>
+    </section>
+
+    <main id="list-container" class="list-container" aria-live="polite"></main>
+  </div>
+
+  <!-- Modal de Compartir / Enviar -->
+  <div class="modal-backdrop hidden" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="share-title">📤 Enviar lista de la compra</h2>
+        <button class="btn-close" id="btn-close-share" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc">Elige cómo quieres enviar la lista actual:</p>
+      <textarea id="share-preview" rows="8" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-copy-text">📋 Copiar texto</button>
+        <a class="btn btn-whatsapp" id="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        <button class="btn btn-ghost" id="btn-native-share">📱 Compartir...</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

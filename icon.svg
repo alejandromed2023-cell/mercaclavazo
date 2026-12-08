@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#008a45"/>
+  <!-- Billete de 67€ -->
+  <g transform="rotate(-14 68 42)">
+    <rect x="40" y="20" width="56" height="32" rx="5" fill="#d9f99d" stroke="#166534" stroke-width="3"/>
+    <rect x="45" y="25" width="46" height="22" rx="3" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="68" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="900" fill="#14532d" text-anchor="middle">67€</text>
+  </g>
+  <!-- Carrito de la compra -->
+  <path d="M22 36h14l10 44h50l9-32H40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 58h48M47 70h42" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="52" cy="96" r="8" fill="#ffffff"/>
+  <circle cx="88" cy="96" r="8" fill="#ffffff"/>
+</svg>
