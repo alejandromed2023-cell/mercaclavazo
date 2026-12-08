@@ -1,0 +1,13 @@
+{
+  "name": "mercadona-lista-compra",
+  "version": "1.0.0",
+  "description": "Mercaclavazo - App de lista de la compra compartida con categorías, tachado en tienda, descarga y envío",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
